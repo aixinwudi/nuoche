@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>挪车服务</title>
+    <!-- 引入Ant Design Mobile样式 -->
+    <link rel="stylesheet" href="https://unpkg.com/antd-mobile@5.32.0/dist/antd-mobile.css">
+    <!-- 引入Ant Design Mobile脚本 -->
+    <script src="https://unpkg.com/antd-mobile@5.32.0/dist/antd-mobile.js"></script>
+    <style>
+        /* 全局样式 */
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        
+        /* 容器样式 */
+        .nuoche-container {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.95);
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* 头部样式 */
+        .nuoche-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-top: 40px;
+        }
+        
+        .nuoche-logo {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1AAD19, #108ee9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 50px;
+            box-shadow: 0 4px 20px rgba(26, 173, 25, 0.3);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        
+        .nuoche-title {
+            font-size: 28px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .nuoche-subtitle {
+            font-size: 16px;
+            color: #666;
+        }
+        
+        /* 操作按钮样式 */
+        .nuoche-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        /* 页脚样式 */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 40px;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 480px) {
+            .nuoche-container {
+                padding: 15px;
+            }
+            
+            .nuoche-header {
+                padding-top: 30px;
+                margin-bottom: 30px;
+            }
+            
+            .nuoche-logo {
+                width: 100px;
+                height: 100px;
+                font-size: 40px;
+            }
+            
+            .nuoche-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="nuoche-container">
+        <!-- 头部 -->
+        <div class="nuoche-header">
+            <div class="nuoche-logo">🚗</div>
+            <h1 class="nuoche-title">一键挪车</h1>
+            <p class="nuoche-subtitle">方便他人，方便自己</p>
+        </div>
+
+        <!-- 车辆信息 -->
+        <div class="am-card" style="margin-bottom: 30px; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.08);">
+            <div class="am-card-body" style="padding: 25px;">
+                <div class="am-list">
+                    <div class="am-list-item">
+                        <div class="am-list-item__content">
+                            <div class="am-list-item__left" style="width: 90px; color: #666;">
+                                车牌号
+                            </div>
+                            <div class="am-list-item__right" style="font-weight: 600;">
+                                请输入车牌号
+                            </div>
+                        </div>
+                    </div>
+                    <div class="am-list-item">
+                        <div class="am-list-item__content">
+                            <div class="am-list-item__left" style="width: 90px; color: #666;">
+                                车辆型号
+                            </div>
+                            <div class="am-list-item__right" style="font-weight: 600;">
+                                请输入车辆型号
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 操作按钮 -->
+        <div class="nuoche-actions">
+            <!-- 拨打电话 -->
+            <div class="am-button am-button-primary" style="border-radius: 12px; font-size: 17px; padding: 15px 0; text-align: center; cursor: pointer; border: 1px solid #1AAD19;" onclick="window.location.href='tel:10000000000'">
+                <i class="am-icon am-icon-check-circle" style="margin-right: 10px;"></i>
+                拨打电话
+            </div>
+            
+            <!-- 发送短信 -->
+            <div class="am-button am-button-default" style="border-radius: 12px; font-size: 17px; padding: 15px 0; text-align: center; cursor: pointer; border: 1px solid #d9d9d9;" onclick="window.location.href='sms:10000000000?body=您好，您的车辆挡住了我的车，请尽快挪车，谢谢！'">
+                <i class="am-icon am-icon-info-circle" style="margin-right: 10px;"></i>
+                发送挪车短信
+            </div>
+            
+            <!-- 添加微信好友 -->
+            <button class="am-button am-button-danger" id="addWechatBtn" style="border-radius: 12px; font-size: 17px; padding: 15px 0; border: 1px solid #ff4d4f;">
+                <i class="am-icon am-icon-exclamation-circle" style="margin-right: 10px;"></i>
+                添加微信好友
+            </button>
+        </div>
+    </div>
+
+    <!-- 页脚广告 -->
+    <footer style="padding: 10px 20px;">
+        <div style="text-align: center; max-width: 480px; margin: 0 auto;">
+            <p style="font-size: 12px; color: #333; margin: 0 0 5px 0; font-weight: 500;">本系统开发者为本车主</p>
+            <p style="font-size: 12px; color: #333; margin: 0 0 8px 0;">有开发相关需求可添加微信沟通</p>
+            <p style="font-size: 11px; color: #333; margin: 0; font-weight: 400;">© 2026 挪车服务系统</p>
+        </div>
+    </footer>
+
+    <script>
+        // 微信二维码弹窗控制
+        document.getElementById('addWechatBtn').addEventListener('click', function() {
+            // 使用原生JavaScript创建弹窗
+            const dialog = document.createElement('div');
+            dialog.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0, 0, 0, 0.5);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 9999;
+            `;
+            
+            const dialogContent = document.createElement('div');
+            dialogContent.style.cssText = `
+                background-color: white;
+                border-radius: 12px;
+                width: 90%;
+                max-width: 400px;
+                overflow: hidden;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            `;
+            
+            dialogContent.innerHTML = `
+                <div style="background: linear-gradient(135deg, #1AAD19, #108ee9); color: white; padding: 20px; text-align: center;">
+                    <h3 style="margin: 0;">添加微信好友</h3>
+                </div>
+                <div style="padding: 30px 20px; text-align: center;">
+                    <p>请扫描下方二维码添加微信好友</p>
+                    <div style="margin: 20px auto; width: 200px; height: 200px; display: flex; align-items: center; justify-content: center; background-color: #f0f0f0;">
+                        <span style="font-size: 12px; color: #999;">微信二维码</span>
+                    </div>
+                    <p>微信号：<span id="wechatId" style="font-weight: 600; color: #1AAD19; cursor: pointer; text-decoration: underline;">your-wechat-id</span></p>
+                    <div id="copyTip" style="display: none; margin-top: 10px; padding: 8px; background-color: #f0f9ff; color: #1890ff; border-radius: 4px; font-size: 14px;">微信号已复制到剪贴板</div>
+                </div>
+                <div style="padding: 15px; border-top: 1px solid #f0f0f0; text-align: center;">
+                    <button id="closeDialog" style="background-color: #1AAD19; color: white; border: none; padding: 10px 20px; border-radius: 6px; font-size: 16px; cursor: pointer;">
+                        确定
+                    </button>
+                </div>
+            `;
+            
+            dialog.appendChild(dialogContent);
+            document.body.appendChild(dialog);
+            
+            // 点击微信号复制到剪贴板
+            document.getElementById('wechatId').addEventListener('click', function() {
+                const wechatId = 'your-wechat-id';
+                navigator.clipboard.writeText(wechatId).then(function() {
+                    // 显示复制成功提示
+                    const copyTip = document.getElementById('copyTip');
+                    copyTip.style.display = 'block';
+                    // 1秒后隐藏提示
+                    setTimeout(function() {
+                        copyTip.style.display = 'none';
+                    }, 1000);
+                }).catch(function(err) {
+                    console.error('复制失败:', err);
+                });
+            });
+            
+            // 关闭弹窗
+            document.getElementById('closeDialog').addEventListener('click', function() {
+                document.body.removeChild(dialog);
+            });
+            
+            // 点击遮罩关闭弹窗
+            dialog.addEventListener('click', function(e) {
+                if (e.target === dialog) {
+                    document.body.removeChild(dialog);
+                }
+            });
+        });
+
+        // 页面加载完成后执行
+        window.onload = function() {
+            console.log('挪车服务页面加载完成');
+        };
+    </script>
+</body>
+</html>
